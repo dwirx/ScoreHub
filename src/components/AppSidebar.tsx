@@ -43,15 +43,13 @@ export function AppSidebar() {
   const isActive = (path: string) => currentPath === path;
 
   return (
-    <Sidebar collapsible="icon" className="border-r border-border">
+    <Sidebar collapsible="icon" className="border-r border-border bg-sidebar">
       <SidebarHeader className="p-4">
         <Link to="/" className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-primary-foreground font-bold text-sm shrink-0">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary text-sm font-bold text-primary-foreground shadow-[inset_0_1px_0_oklch(1_0_0/0.18)]">
             S
           </div>
-          {!collapsed && (
-            <span className="font-bold text-foreground text-lg">ScoreHub</span>
-          )}
+          {!collapsed && <span className="font-bold text-foreground text-lg">ScoreHub</span>}
         </Link>
       </SidebarHeader>
       <SidebarContent>
@@ -60,16 +58,12 @@ export function AppSidebar() {
             <SidebarMenu>
               {navItems.map((item) => (
                 <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton
-                    asChild
-                    isActive={isActive(item.url)}
-                    tooltip={item.title}
-                  >
+                  <SidebarMenuButton asChild isActive={isActive(item.url)} tooltip={item.title}>
                     <Link
                       to={item.url}
                       className={`flex items-center gap-3 ${
                         isActive(item.url)
-                          ? "bg-primary text-primary-foreground"
+                          ? "bg-primary text-primary-foreground shadow-[inset_0_1px_0_oklch(1_0_0/0.16)]"
                           : ""
                       }`}
                     >

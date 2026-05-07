@@ -5,8 +5,8 @@
 @custom-variant dark (&:is(.dark *));
 
 @font-face {
-  font-family: 'Score Display';
-  src: local('Impact'), local('Arial Black'), local('Helvetica Neue');
+  font-family: "Score Display";
+  src: local("Impact"), local("Arial Black"), local("Helvetica Neue");
   font-weight: 900;
 }
 
@@ -64,74 +64,98 @@
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(0.16 0.02 250);
-  --foreground: oklch(0.95 0.01 250);
-  --card: oklch(0.2 0.025 250);
-  --card-foreground: oklch(0.95 0.01 250);
-  --popover: oklch(0.2 0.025 250);
-  --popover-foreground: oklch(0.95 0.01 250);
-  --primary: oklch(0.55 0.2 250);
+  --background: oklch(0.145 0.018 232);
+  --foreground: oklch(0.96 0.01 235);
+  --card: oklch(0.19 0.024 232);
+  --card-foreground: oklch(0.96 0.01 235);
+  --popover: oklch(0.19 0.024 232);
+  --popover-foreground: oklch(0.96 0.01 235);
+  --primary: oklch(0.58 0.19 252);
   --primary-foreground: oklch(0.98 0 0);
-  --secondary: oklch(0.25 0.02 250);
-  --secondary-foreground: oklch(0.9 0.01 250);
-  --muted: oklch(0.25 0.015 250);
-  --muted-foreground: oklch(0.65 0.02 250);
-  --accent: oklch(0.3 0.03 250);
-  --accent-foreground: oklch(0.95 0.01 250);
+  --secondary: oklch(0.24 0.019 232);
+  --secondary-foreground: oklch(0.9 0.01 235);
+  --muted: oklch(0.255 0.016 232);
+  --muted-foreground: oklch(0.68 0.02 235);
+  --accent: oklch(0.27 0.026 232);
+  --accent-foreground: oklch(0.96 0.01 235);
   --destructive: oklch(0.55 0.22 25);
   --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.3 0.02 250);
-  --input: oklch(0.3 0.02 250);
-  --ring: oklch(0.55 0.2 250);
+  --border: oklch(0.31 0.022 232);
+  --input: oklch(0.31 0.022 232);
+  --ring: oklch(0.58 0.19 252);
 
   /* ScoreHub specific */
-  --team-left: oklch(0.55 0.2 250);
-  --team-left-foreground: oklch(0.98 0 0);
-  --team-right: oklch(0.55 0.22 25);
+  --team-left: oklch(0.59 0.2 252);
+  --team-left-foreground: oklch(0.99 0 0);
+  --team-right: oklch(0.59 0.21 25);
   --team-right-foreground: oklch(0.98 0 0);
-  --court: oklch(0.35 0.1 155);
-  --court-line: oklch(0.85 0.05 90);
-  --surface: oklch(0.18 0.02 250);
-  --surface-foreground: oklch(0.9 0.01 250);
-  --success: oklch(0.6 0.18 155);
+  --court: oklch(0.31 0.09 155);
+  --court-line: oklch(0.83 0.055 105);
+  --surface: oklch(0.18 0.02 232);
+  --surface-foreground: oklch(0.91 0.01 235);
+  --success: oklch(0.65 0.17 150);
 
-  --chart-1: oklch(0.55 0.2 250);
-  --chart-2: oklch(0.55 0.22 25);
-  --chart-3: oklch(0.6 0.18 155);
+  --chart-1: oklch(0.59 0.2 252);
+  --chart-2: oklch(0.59 0.21 25);
+  --chart-3: oklch(0.65 0.17 150);
   --chart-4: oklch(0.7 0.15 80);
   --chart-5: oklch(0.6 0.2 300);
-  --sidebar: oklch(0.14 0.02 250);
-  --sidebar-foreground: oklch(0.95 0.01 250);
-  --sidebar-primary: oklch(0.55 0.2 250);
+  --sidebar: oklch(0.13 0.018 232);
+  --sidebar-foreground: oklch(0.96 0.01 235);
+  --sidebar-primary: oklch(0.58 0.19 252);
   --sidebar-primary-foreground: oklch(0.98 0 0);
-  --sidebar-accent: oklch(0.25 0.03 250);
-  --sidebar-accent-foreground: oklch(0.95 0.01 250);
-  --sidebar-border: oklch(0.3 0.02 250);
-  --sidebar-ring: oklch(0.55 0.2 250);
+  --sidebar-accent: oklch(0.235 0.026 232);
+  --sidebar-accent-foreground: oklch(0.96 0.01 235);
+  --sidebar-border: oklch(0.29 0.021 232);
+  --sidebar-ring: oklch(0.58 0.19 252);
 }
 
 @layer base {
+  html {
+    min-height: 100%;
+    background-color: var(--color-background);
+  }
+
   * {
     border-color: var(--color-border);
   }
 
   body {
-    background-color: var(--color-background);
+    min-height: 100dvh;
+    min-width: 320px;
+    background:
+      radial-gradient(circle at 50% -20%, oklch(0.23 0.04 232 / 70%), transparent 36rem),
+      linear-gradient(180deg, oklch(0.16 0.022 232), var(--color-background));
     color: var(--color-foreground);
-    font-family: system-ui, -apple-system, sans-serif;
+    font-family:
+      "Geist",
+      "Satoshi",
+      "Aptos",
+      system-ui,
+      -apple-system,
+      sans-serif;
+    font-feature-settings:
+      "tnum" 1,
+      "ss01" 1;
+    overflow-x: hidden;
+  }
+
+  #root {
+    min-height: 100dvh;
+    background-color: var(--color-background);
   }
 }
 
 @layer utilities {
   .score-number {
-    font-family: 'Impact', 'Arial Black', system-ui, sans-serif;
+    font-family: "Score Display", "Impact", "Arial Black", system-ui, sans-serif;
     font-weight: 900;
-    letter-spacing: -0.02em;
+    letter-spacing: 0;
     line-height: 1;
   }
 
   .glass-surface {
-    background: oklch(0.2 0.02 250 / 80%);
+    background: oklch(0.19 0.02 232 / 80%);
     backdrop-filter: blur(12px);
   }
 }
