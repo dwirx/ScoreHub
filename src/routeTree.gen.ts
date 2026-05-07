@@ -9,8 +9,50 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TurnamenRouteImport } from './routes/turnamen'
+import { Route as StatistikRouteImport } from './routes/statistik'
+import { Route as RiwayatRouteImport } from './routes/riwayat'
+import { Route as PertandinganRouteImport } from './routes/pertandingan'
+import { Route as PengaturanRouteImport } from './routes/pengaturan'
+import { Route as PemainRouteImport } from './routes/pemain'
+import { Route as LiveScoreRouteImport } from './routes/live-score'
 import { Route as IndexRouteImport } from './routes/index'
 
+const TurnamenRoute = TurnamenRouteImport.update({
+  id: '/turnamen',
+  path: '/turnamen',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StatistikRoute = StatistikRouteImport.update({
+  id: '/statistik',
+  path: '/statistik',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RiwayatRoute = RiwayatRouteImport.update({
+  id: '/riwayat',
+  path: '/riwayat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PertandinganRoute = PertandinganRouteImport.update({
+  id: '/pertandingan',
+  path: '/pertandingan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PengaturanRoute = PengaturanRouteImport.update({
+  id: '/pengaturan',
+  path: '/pengaturan',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PemainRoute = PemainRouteImport.update({
+  id: '/pemain',
+  path: '/pemain',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LiveScoreRoute = LiveScoreRouteImport.update({
+  id: '/live-score',
+  path: '/live-score',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -19,28 +61,130 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/live-score': typeof LiveScoreRoute
+  '/pemain': typeof PemainRoute
+  '/pengaturan': typeof PengaturanRoute
+  '/pertandingan': typeof PertandinganRoute
+  '/riwayat': typeof RiwayatRoute
+  '/statistik': typeof StatistikRoute
+  '/turnamen': typeof TurnamenRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/live-score': typeof LiveScoreRoute
+  '/pemain': typeof PemainRoute
+  '/pengaturan': typeof PengaturanRoute
+  '/pertandingan': typeof PertandinganRoute
+  '/riwayat': typeof RiwayatRoute
+  '/statistik': typeof StatistikRoute
+  '/turnamen': typeof TurnamenRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/live-score': typeof LiveScoreRoute
+  '/pemain': typeof PemainRoute
+  '/pengaturan': typeof PengaturanRoute
+  '/pertandingan': typeof PertandinganRoute
+  '/riwayat': typeof RiwayatRoute
+  '/statistik': typeof StatistikRoute
+  '/turnamen': typeof TurnamenRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/live-score'
+    | '/pemain'
+    | '/pengaturan'
+    | '/pertandingan'
+    | '/riwayat'
+    | '/statistik'
+    | '/turnamen'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/live-score'
+    | '/pemain'
+    | '/pengaturan'
+    | '/pertandingan'
+    | '/riwayat'
+    | '/statistik'
+    | '/turnamen'
+  id:
+    | '__root__'
+    | '/'
+    | '/live-score'
+    | '/pemain'
+    | '/pengaturan'
+    | '/pertandingan'
+    | '/riwayat'
+    | '/statistik'
+    | '/turnamen'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  LiveScoreRoute: typeof LiveScoreRoute
+  PemainRoute: typeof PemainRoute
+  PengaturanRoute: typeof PengaturanRoute
+  PertandinganRoute: typeof PertandinganRoute
+  RiwayatRoute: typeof RiwayatRoute
+  StatistikRoute: typeof StatistikRoute
+  TurnamenRoute: typeof TurnamenRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/turnamen': {
+      id: '/turnamen'
+      path: '/turnamen'
+      fullPath: '/turnamen'
+      preLoaderRoute: typeof TurnamenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/statistik': {
+      id: '/statistik'
+      path: '/statistik'
+      fullPath: '/statistik'
+      preLoaderRoute: typeof StatistikRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/riwayat': {
+      id: '/riwayat'
+      path: '/riwayat'
+      fullPath: '/riwayat'
+      preLoaderRoute: typeof RiwayatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pertandingan': {
+      id: '/pertandingan'
+      path: '/pertandingan'
+      fullPath: '/pertandingan'
+      preLoaderRoute: typeof PertandinganRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pengaturan': {
+      id: '/pengaturan'
+      path: '/pengaturan'
+      fullPath: '/pengaturan'
+      preLoaderRoute: typeof PengaturanRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pemain': {
+      id: '/pemain'
+      path: '/pemain'
+      fullPath: '/pemain'
+      preLoaderRoute: typeof PemainRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/live-score': {
+      id: '/live-score'
+      path: '/live-score'
+      fullPath: '/live-score'
+      preLoaderRoute: typeof LiveScoreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -53,6 +197,13 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  LiveScoreRoute: LiveScoreRoute,
+  PemainRoute: PemainRoute,
+  PengaturanRoute: PengaturanRoute,
+  PertandinganRoute: PertandinganRoute,
+  RiwayatRoute: RiwayatRoute,
+  StatistikRoute: StatistikRoute,
+  TurnamenRoute: TurnamenRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
