@@ -1,4 +1,4 @@
-import { Link, useRouterState } from "@tantml/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { Radio, Swords, History, Trophy, User } from "lucide-react";
 
 const tabs = [
