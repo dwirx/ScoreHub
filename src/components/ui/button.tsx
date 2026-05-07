@@ -16,6 +16,9 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
+        "team-left": "bg-team-left text-team-left-foreground shadow-lg hover:bg-team-left/90 font-bold",
+        "team-right": "bg-team-right text-team-right-foreground shadow-lg hover:bg-team-right/90 font-bold",
+        control: "bg-surface text-surface-foreground border border-border hover:bg-accent",
       },
       size: {
         default: "h-9 px-4 py-2",
