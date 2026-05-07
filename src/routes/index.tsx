@@ -1,256 +1,120 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useCallback } from "react";
-import { useMatchState } from "@/lib/score-store";
-import { ScoreDisplay } from "@/components/ScoreDisplay";
-import { BadmintonCourt } from "@/components/BadmintonCourt";
-import { MatchControls } from "@/components/MatchControls";
-import { EventLogPanel } from "@/components/EventLogPanel";
-import { StatsPanel } from "@/components/StatsPanel";
-import { PlayerPositions } from "@/components/PlayerPositions";
-import { KeyboardShortcuts } from "@/components/KeyboardShortcuts";
-import { useState } from "react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Radio, Swords, Trophy, History, BarChart3, Users } from "lucide-react";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "ScoreHub — Live Score Badminton" },
-      { name: "description", content: "Aplikasi skor badminton real-time dengan fitur statistik, posisi pemain otomatis, dan keyboard shortcuts." },
-    ],
-  }),
-  component: Index,
+  component: Dashboard,
 });
 
-type Tab = "detail" | "statistik" | "event";
+const quickActions = [
+  { title: "Live Score", desc: "Mulai pertandingan baru", icon: Radio, url: "/live-score", color: "bg-primary" },
+  { title: "Pertandingan", desc: "Kelola pertandingan", icon: Swords, url: "/pertandingan", color: "bg-team-right" },
+  { title: "Turnamen", desc: "Buat & kelola turnamen", icon: Trophy, url: "/turnamen", color: "bg-chart-3" },
+  { title: "Riwayat", desc: "Lihat hasil sebelumnya", icon: History, url: "/riwayat", color: "bg-chart-4" },
+];
 
-function Index() {
-  const { state, addPoint, undo, togglePause, changeSide, tick, formatTime } = useMatchState();
-  const [activeTab, setActiveTab] = useState<Tab>("detail");
+const recentMatches = [
+  { left: "Kevin / Marcus", right: "Hendra / Ahsan", scoreL: 21, scoreR: 18, game: "Game 1", time: "Hari ini 10:30" },
+  { left: "Kevin / Marcus", right: "Hendra / Ahsan", scoreL: 21, scoreR: 16, game: "Game 2", time: "Hari ini 10:48" },
+  { left: "Kevin / Marcus", right: "Hendra / Ahsan", scoreL: 21, scoreR: 19, game: "Game 3", time: "Hari ini 11:08" },
+];
 
-  // Timer
-  useEffect(() => {
-    const interval = setInterval(tick, 1000);
-    return () => clearInterval(interval);
-  }, [tick]);
-
-  // Keyboard shortcuts
-  const handleKeyDown = useCallback((e: KeyboardEvent) => {
-    const key = e.key.toLowerCase();
-    if (key === "a") addPoint("left");
-    else if (key === "d") addPoint("right");
-    else if (key === "z") undo();
-    else if (key === "s") changeSide();
-    else if (key === "p") togglePause();
-    else if (key === "f") document.documentElement.requestFullscreen?.();
-  }, [addPoint, undo, changeSide, togglePause]);
-
-  useEffect(() => {
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [handleKeyDown]);
-
-  const tabs: { id: Tab; label: string }[] = [
-    { id: "detail", label: "Detail Match" },
-    { id: "statistik", label: "Statistik" },
-    { id: "event", label: "Event Log" },
-  ];
-
+function Dashboard() {
   return (
-    <div className="min-h-screen bg-background">
-      {/* Header */}
-      <header className="border-b border-border px-4 py-3 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-primary-foreground font-bold text-sm">S</div>
-          <span className="font-bold text-foreground text-lg hidden sm:block">ScoreHub</span>
-          <span className="text-xs px-2 py-0.5 rounded-full bg-accent text-accent-foreground ml-1">Badminton</span>
-          <span className="text-xs px-2 py-0.5 rounded-full bg-success/20 text-success ml-1">Game {state.currentGame}</span>
-        </div>
-        <div className="flex items-center gap-3">
-          <span className="text-muted-foreground text-sm font-mono">{formatTime(state.elapsedSeconds)}</span>
-        </div>
-      </header>
-
-      {/* Desktop layout */}
-      <div className="hidden lg:grid lg:grid-cols-[1fr_320px] max-w-[1400px] mx-auto">
-        {/* Main scoring area */}
-        <main className="p-6 space-y-6">
-          {/* Game indicator */}
-          <div className="text-center">
-            <span className="text-xs uppercase tracking-widest text-muted-foreground">Game {state.currentGame}</span>
-          </div>
-
-          {/* Timer */}
-          <div className="text-center">
-            <span className="score-number text-3xl text-foreground">{formatTime(state.elapsedSeconds)}</span>
-          </div>
-
-          {/* Scores + Court */}
-          <div className="flex items-center justify-center gap-6 md:gap-12">
-            <ScoreDisplay score={state.leftScore} team="left" teamName={state.leftTeam} isServer={state.server === "left"} />
-            <div className="flex-1 max-w-[500px]">
-              <BadmintonCourt server={state.server} rallyCount={state.rallyCount} />
-            </div>
-            <ScoreDisplay score={state.rightScore} team="right" teamName={state.rightTeam} isServer={state.server === "right"} />
-          </div>
-
-          {/* Controls */}
-          <div className="max-w-lg mx-auto">
-            <MatchControls
-              isPaused={state.isPaused}
-              onUndo={undo}
-              onTogglePause={togglePause}
-              onChangeSide={changeSide}
-              onAddPointLeft={() => addPoint("left")}
-              onAddPointRight={() => addPoint("right")}
-            />
-          </div>
-
-          {/* Tabs section */}
-          <div className="bg-card rounded-xl border border-border overflow-hidden">
-            <div className="flex border-b border-border">
-              {tabs.map((tab) => (
-                <button
-                  key={tab.id}
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`flex-1 py-3 text-sm font-medium transition-colors ${
-                    activeTab === tab.id
-                      ? "text-foreground border-b-2 border-primary"
-                      : "text-muted-foreground hover:text-foreground"
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </div>
-            <div className="p-4">
-              {activeTab === "detail" && (
-                <div className="grid grid-cols-3 gap-4 text-sm">
-                  <div>
-                    <p className="text-muted-foreground mb-1">Tipe Game</p>
-                    <p className="text-foreground font-medium">21 Poin (Rally Point)</p>
-                  </div>
-                  <div>
-                    <p className="text-muted-foreground mb-1">Interval</p>
-                    <p className="text-foreground font-medium">60 detik</p>
-                  </div>
-                  <div>
-                    <p className="text-muted-foreground mb-1">Game</p>
-                    <div className="flex gap-1 mt-1">
-                      {[1, 2, 3].map((g) => (
-                        <span key={g} className={`w-8 h-8 rounded-md flex items-center justify-center text-xs font-bold ${
-                          g === state.currentGame ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"
-                        }`}>
-                          {g}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              )}
-              {activeTab === "statistik" && (
-                <StatsPanel
-                  leftTeam={state.leftTeam}
-                  rightTeam={state.rightTeam}
-                  leftScore={state.leftScore}
-                  rightScore={state.rightScore}
-                  rallyCount={state.rallyCount}
-                  stats={state.stats}
-                />
-              )}
-              {activeTab === "event" && (
-                <EventLogPanel events={state.events} leftTeam={state.leftTeam} rightTeam={state.rightTeam} />
-              )}
-            </div>
-          </div>
-        </main>
-
-        {/* Sidebar - desktop only */}
-        <aside className="border-l border-border p-4 space-y-4 overflow-y-auto max-h-[calc(100vh-60px)]">
-          <PlayerPositions server={state.server} />
-          <KeyboardShortcuts />
-        </aside>
+    <div className="p-4 lg:p-6 space-y-6 max-w-6xl mx-auto">
+      {/* Mobile header */}
+      <div className="lg:hidden flex items-center gap-3">
+        <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-primary-foreground font-bold text-sm">S</div>
+        <h1 className="font-bold text-foreground text-lg">ScoreHub</h1>
       </div>
 
-      {/* Mobile layout */}
-      <div className="lg:hidden p-4 pb-24 space-y-4">
-        {/* Game indicator + timer */}
-        <div className="text-center space-y-1">
-          <span className="text-xs uppercase tracking-widest text-muted-foreground">Game {state.currentGame}</span>
-          <div className="score-number text-2xl text-foreground">{formatTime(state.elapsedSeconds)}</div>
-        </div>
+      <div>
+        <h2 className="text-xl font-bold text-foreground">Dashboard</h2>
+        <p className="text-sm text-muted-foreground mt-1">Selamat datang di ScoreHub</p>
+      </div>
 
-        {/* Scores */}
-        <div className="flex items-start justify-between px-2">
-          <ScoreDisplay score={state.leftScore} team="left" teamName={state.leftTeam} isServer={state.server === "left"} />
-          <div className="flex flex-col items-center pt-8">
-            <span className="text-xs text-muted-foreground uppercase tracking-wider">Rally</span>
-            <span className="score-number text-xl text-foreground">{state.rallyCount}</span>
+      {/* Quick Actions */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        {quickActions.map((a) => (
+          <Link
+            key={a.url}
+            to={a.url}
+            className="bg-card border border-border rounded-xl p-4 hover:bg-accent/50 transition-colors group"
+          >
+            <div className={`w-10 h-10 rounded-lg ${a.color} flex items-center justify-center mb-3`}>
+              <a.icon className="h-5 w-5 text-primary-foreground" />
+            </div>
+            <h3 className="text-sm font-semibold text-foreground">{a.title}</h3>
+            <p className="text-xs text-muted-foreground mt-0.5">{a.desc}</p>
+          </Link>
+        ))}
+      </div>
+
+      {/* Stats overview */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        {[
+          { label: "Total Pertandingan", value: "24" },
+          { label: "Menang", value: "18" },
+          { label: "Kalah", value: "6" },
+          { label: "Win Rate", value: "75%" },
+        ].map((s) => (
+          <div key={s.label} className="bg-card border border-border rounded-xl p-4">
+            <p className="text-xs text-muted-foreground">{s.label}</p>
+            <p className="text-2xl font-bold text-foreground mt-1">{s.value}</p>
           </div>
-          <ScoreDisplay score={state.rightScore} team="right" teamName={state.rightTeam} isServer={state.server === "right"} />
+        ))}
+      </div>
+
+      {/* Recent Matches */}
+      <div className="bg-card border border-border rounded-xl overflow-hidden">
+        <div className="flex items-center justify-between p-4 border-b border-border">
+          <h3 className="font-semibold text-foreground">Riwayat Pertandingan</h3>
+          <Link to="/riwayat" className="text-xs text-primary hover:underline">Lihat Semua →</Link>
         </div>
-
-        {/* Court - hidden on very small screens */}
-        <div className="hidden sm:block">
-          <BadmintonCourt server={state.server} rallyCount={state.rallyCount} />
-        </div>
-
-        {/* Controls */}
-        <MatchControls
-          isPaused={state.isPaused}
-          onUndo={undo}
-          onTogglePause={togglePause}
-          onChangeSide={changeSide}
-          onAddPointLeft={() => addPoint("left")}
-          onAddPointRight={() => addPoint("right")}
-        />
-
-        {/* Tabs */}
-        <div className="bg-card rounded-xl border border-border overflow-hidden">
-          <div className="flex border-b border-border">
-            {tabs.map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={`flex-1 py-2.5 text-xs font-medium transition-colors ${
-                  activeTab === tab.id
-                    ? "text-foreground border-b-2 border-primary"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-          <div className="p-3">
-            {activeTab === "detail" && (
-              <div className="space-y-2 text-sm">
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">Tipe Game</span>
-                  <span className="text-foreground">21 Poin (Rally Point)</span>
+        <div className="divide-y divide-border">
+          {recentMatches.map((m, i) => (
+            <div key={i} className="flex items-center justify-between p-4">
+              <div className="flex-1">
+                <div className="flex items-center gap-2">
+                  <span className="text-sm font-medium text-team-left">{m.left}</span>
                 </div>
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">Interval</span>
-                  <span className="text-foreground">60 detik</span>
+                <div className="flex items-center gap-2 mt-0.5">
+                  <span className="text-sm font-medium text-team-right">{m.right}</span>
                 </div>
               </div>
-            )}
-            {activeTab === "statistik" && (
-              <StatsPanel
-                leftTeam={state.leftTeam}
-                rightTeam={state.rightTeam}
-                leftScore={state.leftScore}
-                rightScore={state.rightScore}
-                rallyCount={state.rallyCount}
-                stats={state.stats}
-              />
-            )}
-            {activeTab === "event" && (
-              <EventLogPanel events={state.events} leftTeam={state.leftTeam} rightTeam={state.rightTeam} />
-            )}
-          </div>
+              <div className="text-right">
+                <span className="text-lg font-bold text-foreground">{m.scoreL} – {m.scoreR}</span>
+                <div className="text-xs text-muted-foreground">{m.game} · {m.time}</div>
+              </div>
+            </div>
+          ))}
         </div>
+      </div>
 
-        {/* Player positions on mobile */}
-        <PlayerPositions server={state.server} />
+      {/* Sport selection preview */}
+      <div className="bg-card border border-border rounded-xl p-4">
+        <h3 className="font-semibold text-foreground mb-3">Pilih Olahraga</h3>
+        <div className="grid grid-cols-4 lg:grid-cols-8 gap-3">
+          {[
+            { name: "Badminton", emoji: "🏸", active: true },
+            { name: "Sepak Bola", emoji: "⚽" },
+            { name: "Basket", emoji: "🏀" },
+            { name: "Tenis", emoji: "🎾" },
+            { name: "Voli", emoji: "🏐" },
+            { name: "Tenis Meja", emoji: "🏓" },
+            { name: "Baseball", emoji: "⚾" },
+            { name: "Lainnya", emoji: "➕" },
+          ].map((s) => (
+            <div
+              key={s.name}
+              className={`flex flex-col items-center gap-1.5 p-3 rounded-xl cursor-pointer transition-colors ${
+                s.active ? "bg-primary/20 border border-primary" : "bg-muted hover:bg-accent"
+              }`}
+            >
+              <span className="text-2xl">{s.emoji}</span>
+              <span className="text-[10px] text-foreground font-medium text-center">{s.name}</span>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );
